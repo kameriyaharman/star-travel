@@ -12,14 +12,14 @@ const COLS = [
     { key: 'phone', label: 'Phone', hidden: true, render: (t) => t.customer.phone, value: (t) => t.customer.phone },
     { key: 'destination', label: 'Destination' },
     { key: 'nights', label: 'Duration', render: (t) => nights(t.nights) },
-    { key: 'pax', label: 'Pax', render: pax, value: pax },
+    { key: 'pax', label: 'Pax', render: (t) => <span style={{ whiteSpace: 'nowrap' }}>{pax(t)}</span>, value: pax },
     { key: 'start_date', label: 'Start date', fmt: 'date' },
     { key: 'brand', label: 'Brand', render: (t) => t.brand?.name ?? '—', value: (t) => t.brand?.name },
     { key: 'source', label: 'Source', render: (t) => <>{t.source}{t.agent && <span className="muted small"> · {t.agent.agency_name}</span>}{t.repeats > 0 && <> <Badge tone="yellow">{t.repeats + 1} enquiries</Badge></>}</> },
     { key: 'stage', label: 'Stage', render: (t) => <Stage s={t.stage} />, value: (t) => STAGES[t.stage] },
     { key: 'user', label: 'Sales', render: (t) => t.user?.name ?? <span className="muted">Unassigned</span>, value: (t) => t.user?.name },
     { key: 'quote_amount', label: 'Quote', fmt: 'inr' },
-    { key: 'last_followup', label: 'Last follow-up', render: (t) => ago(t.last_followup) },
+    { key: 'last_followup', label: 'Last follow-up', render: (t) => <span style={{ whiteSpace: 'nowrap' }}>{ago(t.last_followup)}</span> },
 ];
 
 export function TripTable({ filters = {}, compact }) {

@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
             return;
         }
         if (config('crm.demo_data')) {
-            $this->call(DemoSeeder::class);
+            \Illuminate\Support\Facades\DB::transaction(fn () => $this->call(DemoSeeder::class));
 
             return;
         }

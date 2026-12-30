@@ -45,6 +45,8 @@ function Side({ mini, setMini, open, close }) {
     const { me } = useApp();
     const [shut, setShut] = useState(() => new Set(JSON.parse(localStorage.getItem('nav-shut') ?? '[]')));
     const flip = (s) => setShut((o) => { const n = new Set(o); n.has(s) ? n.delete(s) : n.add(s); localStorage.setItem('nav-shut', JSON.stringify([...n])); return n; });
+    const { pathname } = useLocation();
+    useEffect(() => { document.querySelector('.side .item.on')?.scrollIntoView({ block: 'nearest' }); }, [pathname]);
     return <aside className={`side ${open ? 'open' : ''}`}><Link to="/" className="logo" onClick={close}><img src={mini ? '/img/icon.png' : '/img/logo.png'} alt="Star Travels" /></Link>
         <nav aria-label="Main">{MENU.map(([sec, items]) => { const list = items.filter((i) => allow(me.user, i[3])); return list.length ? <div key={sec}>{sec && <button type="button" className={`sec ${shut.has(sec) ? 'shut' : ''}`} aria-expanded={!shut.has(sec)} onClick={() => flip(sec)}><span>{sec}</span><ChevronDown size={12} /></button>}
             {!shut.has(sec) && list.map(([to, l, I]) => <NavLink key={to} to={to} end={to === '/' || to === '/finance'} title={mini ? l : undefined} onClick={close} className={({ isActive }) => `item ${isActive ? 'on' : ''}`}><I size={16} /><span>{l}</span></NavLink>)}</div> : null; })}</nav>

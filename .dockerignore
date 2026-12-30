@@ -1,0 +1,10 @@
+node_modules
+vendor
+.git
+.env
+public/build
+storage/logs/*
+storage/app/private/*
+storage/framework/views/*
+storage/framework/cache/data/*
+tests

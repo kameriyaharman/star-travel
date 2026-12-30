@@ -73,7 +73,7 @@ select.input { appearance: none; padding-right: 28px; background: #fff url("data
 .tbl th { background: var(--maroon); color: #fff; font-size: 11px; font-weight: 700; text-align: left; padding: 9px 10px; white-space: nowrap; position: sticky; top: 0; z-index: 2; } .tbl th button { border: 0; background: none; color: inherit; font-weight: inherit; padding: 0; display: inline-flex; gap: 4px; align-items: center; }
 .tbl td { padding: 9px 10px; border-bottom: 1px solid var(--line-2); vertical-align: middle; } .tbl tbody tr:nth-child(odd) td { background: #fbfcfd; } .tbl tbody tr:nth-child(even) td { background: #fff; } .tbl tr.click { cursor: pointer; } .tbl tbody tr.click:hover td { background: #fdf7f0; }
 .tbl.frozen th:first-child { background: var(--maroon-2); border-right: 3px solid var(--orange); position: sticky; left: 0; z-index: 3; } .tbl.frozen tbody tr td:first-child { background: var(--peach); border-right: 3px solid var(--orange); position: sticky; left: 0; z-index: 1; font-weight: 600; }
-.tbl .right { text-align: right; } .tbl th.right button { flex-direction: row-reverse; } .tbl tfoot td { font-weight: 700; background: #fff; border-top: 2px solid var(--line); border-bottom: 0; }
+.tbl .right { text-align: right; } .tbl .nw, .tbl .right { white-space: nowrap; } .tbl th.right button { flex-direction: row-reverse; } .tbl tfoot td { font-weight: 700; background: #fff; border-top: 2px solid var(--line); border-bottom: 0; }
 .pager { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; color: var(--muted); font-size: 12px; flex-wrap: wrap; } .pager select.input { width: auto; min-height: 30px; padding-block: 4px; } .pager button { border: 0; background: none; padding: 4px 7px; border-radius: 4px; } .pager button.on { color: var(--orange-d); font-weight: 750; } .pager button:hover:not(:disabled) { background: #eef0f3; } .pager button:disabled { opacity: .4; cursor: default; }
 .edit td { padding: 6px; } .edit .input { min-width: 74px; padding: 5px 7px; min-height: 30px; }
 
@@ -121,3 +121,5 @@ select.input { appearance: none; padding-right: 28px; background: #fff url("data
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media (min-width: 861px) { .burger { display: none !important; } }
+@media (min-width: 861px) { .tbl.frozen tbody td:first-child { white-space: nowrap; } }
+@media (max-width: 860px) { .tbl.cards td.nil { display: none; } .top > .row:first-child { flex: 1 1 200px; min-width: 0; } }

@@ -1,0 +1,8 @@
+# Shared hosting: lets the whole folder sit in public_html while only /public is served.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>

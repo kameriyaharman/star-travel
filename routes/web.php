@@ -163,4 +163,4 @@ Route::prefix('api')->group(function () {
     Route::any('{any}', fn () => abort(404))->where('any', '.*');
 });
 
-Route::view('{any?}', 'app')->where('any', '.*')->name('login');
+Route::view('{any?}', 'app')->where('any', '(?!setup/).*')->name('login');

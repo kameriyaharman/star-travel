@@ -340,4 +340,16 @@ class CrmTest extends TestCase
         }
         $this->assertGreaterThan(0, Alert::count() + Quote::count());
     }
+
+    public function test_setup_link_works_only_with_a_long_matching_key(): void
+    {
+        $this->get('/setup/')->assertOk();
+        $this->get('/setup/anything')->assertNotFound();
+        config(['crm.setup_key' => 'short']);
+        $this->get('/setup/short')->assertNotFound();
+        config(['crm.setup_key' => str_repeat('k', 24), 'crm.admin_password' => 'secret-pass', 'crm.demo_data' => false]);
+        $this->get('/setup/'.str_repeat('k', 24))->assertOk()->assertSee('Done');
+        $this->assertDatabaseCount('users', 1);
+        $this->get('/trips/3')->assertOk();
+    }
 }

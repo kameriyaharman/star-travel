@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class PaymentAllocation extends Model
 {
+    public $timestamps = false;
+
     protected $guarded = ['id'];
 
     protected $casts = [

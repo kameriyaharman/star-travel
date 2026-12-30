@@ -1,0 +1,5 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">@include('pdf.style')</head><body>@php($inr = fn($n) => \App\Support\Settings::inr($n))
+@include('pdf.head', ['brandName' => $p->trip->brand?->name ?? $org['name'], 'title' => $p->direction === 'refund' ? 'Refund receipt' : 'Payment receipt', 'meta' => 'R-'.str_pad($p->id, 5, '0', STR_PAD_LEFT).'<br>'.$p->paid_at->format('d M Y')])
+<table class="list">@foreach(array_filter([($p->direction === 'refund' ? 'Refunded to' : 'Received from') => $p->trip->customer->name, 'Trip' => $p->trip->code.' · '.$p->trip->destination, 'Mode' => $p->mode, 'Transaction reference' => $p->txn_ref]) as $k => $v)<tr><td style="width:170px" class="muted">{{ $k }}</td><td><b>{{ $v }}</b></td></tr>@endforeach</table>
+<div class="price" style="margin:16px 0;width:220px">Amount<br><b>{{ $inr($p->amount) }}</b></div>
+<table class="list"><tr><td>Package total</td><td class="r">{{ $inr($m['billed']) }}</td></tr><tr><td>Received so far</td><td class="r">{{ $inr($m['received']) }}</td></tr><tr class="sum"><td>Balance</td><td class="r">{{ $inr($m['outstanding']) }}</td></tr></table></body></html>

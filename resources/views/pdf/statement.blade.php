@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">@include('pdf.style')</head><body>@php($inr = fn($n) => \App\Support\Settings::inr($n))
+@include('pdf.head', ['brandName' => $org['name'], 'title' => 'Supplier statement', 'meta' => $month ? \Illuminate\Support\Carbon::parse($month.'-01')->format('F Y') : 'All entries to '.today()->format('d M Y')])
+<b style="font-size:13px">{{ $supplier->name }}</b><br><span class="muted">{{ collect([$supplier->city, $supplier->phone])->filter()->implode(' · ') }} · settlement every {{ $supplier->settlement_days }} days</span><br><br>
+<table class="list"><tr><th>Date</th><th>Trip</th><th>Customer</th><th>Service</th><th class="r">Amount</th><th class="r">Paid</th><th class="r">Balance</th></tr>
+@if($carried > 0)<tr><td colspan="6">Carried forward from earlier months</td><td class="r">{{ $inr($carried) }}</td></tr>@endif
+@foreach($items->sortBy('service_date') as $i)<tr><td>{{ $i->service_date?->format('d M Y') }}</td><td>{{ $i->trip?->code }}</td><td>{{ $i->trip?->customer?->name }}</td><td>{{ $i->description }}@if($i->booking?->type === 'hotel') · {{ $i->booking->qty }} rooms × {{ $i->booking->nights }} nights @endif</td><td class="r">{{ $inr($i->amount) }}</td><td class="r">{{ $inr($i->paid) }}</td><td class="r">{{ $inr($i->balance) }}</td></tr>@endforeach
+<tr class="sum"><td colspan="4">Total</td><td class="r">{{ $inr($items->sum('amount')) }}</td><td class="r">{{ $inr($items->sum('paid')) }}</td><td class="r">{{ $inr($items->sum('balance') + $carried) }}</td></tr></table></body></html>

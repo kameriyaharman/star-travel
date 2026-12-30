@@ -3,23 +3,27 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
+/** First run: creates the director login. Set DEMO_DATA=true to load the full client demo instead. */
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        if (User::exists()) {
+            $this->command?->info('Users already exist, nothing to seed.');
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+            return;
+        }
+        if (config('crm.demo_data')) {
+            $this->call(DemoSeeder::class);
+
+            return;
+        }
+        $password = config('crm.admin_password') ?: Str::password(14, symbols: false);
+        $email = config('crm.admin_email');
+        User::create(['name' => config('crm.admin_name'), 'email' => $email, 'role' => 'super_admin', 'password' => $password]);
+        $this->command?->warn("Admin login: $email".(config('crm.admin_password') ? '' : " / $password"));
     }
 }
